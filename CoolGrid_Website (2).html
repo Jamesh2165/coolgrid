@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoolGrid — Free Solar AC for Guyana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0B6E5F;
+  --teal-dark: #084D43;
+  --teal-light: #0D9B84;
+  --gold: #E8A838;
+  --gold-light: #F5C76B;
+  --cream: #FFF9F0;
+  --cream-dark: #F5EDDF;
+  --charcoal: #1A1A1A;
+  --slate: #3D4A50;
+  --white: #FFFFFF;
+  --shadow-sm: 0 2px 8px rgba(11,110,95,0.08);
+  --shadow-md: 0 8px 32px rgba(11,110,95,0.12);
+  --shadow-lg: 0 16px 48px rgba(11,110,95,0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--charcoal);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(155deg, var(--teal-dark) 0%, var(--teal) 40%, var(--teal-light) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(232,168,56,0.15), transparent),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(255,255,255,0.05), transparent);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+/* Sun decoration */
+.sun-glow {
+  position: absolute;
+  top: 60px;
+  right: 10%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--gold) 0%, rgba(232,168,56,0.3) 40%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse-glow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 40px 160px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero-text h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-text p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.stat-pill {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 60px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-pill .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stat-pill .label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--teal-dark);
+  border: none;
+  padding: 16px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 60px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(232,168,56,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(232,168,56,0.45);
+  background: var(--gold-light);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+  padding: 14px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 60px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.1);
+}
+
+/* Hero card preview */
+.hero-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+}
+
+.hero-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--teal-dark);
+  margin-bottom: 4px;
+}
+
+.hero-card .subtitle {
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.savings-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.savings-item {
+  background: var(--cream);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.savings-item .val {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.savings-item .desc {
+  font-size: 0.78rem;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.hero-card .tag {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(8,77,67,0.95);
+  backdrop-filter: blur(16px);
+  padding: 12px 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-links .nav-cta {
+  background: var(--gold);
+  color: var(--teal-dark);
+  padding: 10px 24px;
+  border-radius: 60px;
+  font-weight: 700;
+}
+
+.nav-links .nav-cta:hover { background: var(--gold-light); }
+
+/* ========== SECTIONS ========== */
+section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--teal-dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--slate);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+/* ========== HOW IT WORKS ========== */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 56px;
+}
+
+.how-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(11,110,95,0.06);
+}
+
+.how-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.how-card .step-num {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color: var(--white);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.how-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 10px;
+}
+
+.how-card p {
+  color: var(--slate);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+/* ========== CALCULATOR ========== */
+#calculator { padding-top: 80px; }
+
+.calc-wrapper {
+  margin-top: 48px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid rgba(11,110,95,0.06);
+}
+
+.calc-top {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  padding: 36px 40px;
+  color: var(--white);
+}
+
+.calc-top h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.calc-top p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.calc-body {
+  padding: 40px;
+}
+
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin-bottom: 8px;
+}
+
+.input-group select,
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--charcoal);
+  background: var(--cream);
+  transition: border-color 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%233D4A50' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.input-group select:focus,
+.input-group input:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: var(--white);
+}
+
+.input-group .hint {
+  font-size: 0.78rem;
+  color: var(--slate);
+  margin-top: 6px;
+}
+
+.calc-btn {
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 16px 48px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.calc-btn:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(11,110,95,0.25);
+}
+
+/* Results */
+.calc-results {
+  display: none;
+  animation: fadeUp 0.5s ease;
+}
+
+.calc-results.show { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.result-card {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 24px 20px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.result-card.highlight {
+  border-color: var(--teal);
+  background: linear-gradient(135deg, rgba(11,110,95,0.04), rgba(13,155,132,0.06));
+}
+
+.result-card .rc-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--slate);
+  margin-bottom: 6px;
+}
+
+.result-card .rc-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+
+.result-card .rc-value.gold { color: var(--gold); }
+
+.result-card .rc-sub {
+  font-size: 0.82rem;
+  color: var(--slate);
+  margin-top: 4px;
+}
+
+.results-detail {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-top: 8px;
+}
+
+.results-detail h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(11,110,95,0.08);
+  font-size: 0.9rem;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-row .dl { color: var(--slate); }
+.detail-row .dv { font-weight: 600; color: var(--charcoal); }
+
+.results-cta {
+  margin-top: 24px;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  border-radius: var(--radius-sm);
+  color: var(--white);
+}
+
+.results-cta p {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.results-cta .big {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* ========== MARKET ========== */
+.market-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 60px 48px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 40px;
+}
+
+.market-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.market-stat {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+}
+
+.market-stat .ms-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+}
+
+.market-stat .ms-label {
+  font-size: 0.82rem;
+  color: var(--slate);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* ========== FAQ ========== */
+.faq-list { margin-top: 48px; max-width: 800px; }
+
+.faq-item {
+  border-bottom: 1px solid var(--cream-dark);
+  padding: 20px 0;
+}
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-q h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  padding-right: 20px;
+}
+
+.faq-q .arrow {
+  width: 32px;
+  height: 32px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background 0.3s;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--teal);
+}
+
+.faq-item.open .faq-q .arrow {
+  transform: rotate(180deg);
+  background: var(--teal);
+  color: var(--white);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-top: 12px;
+}
+
+.faq-a p {
+  color: var(--slate);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--teal-dark);
+  color: rgba(255,255,255,0.7);
+  margin-top: 80px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px 40px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-brand .logo { font-size: 1.4rem; display: inline-block; margin-bottom: 12px; }
+
+.footer-brand p { font-size: 0.9rem; line-height: 1.6; max-width: 320px; }
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; padding: 100px 24px 140px; }
+  .hero-card { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 12px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .calc-inputs { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr; }
+  .market-stats { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  section { padding: 60px 20px; }
+  nav { padding: 12px 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .sun-glow { width: 120px; height: 120px; top: 40px; right: 5%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <a href="#" class="logo">Cool<span>Grid</span></a>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#calculator" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-pattern"></div>
+  <div class="sun-glow"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Free Solar AC.<br>Lower <span>Bills.</span><br>Cooler Home.</h1>
+      <p>CoolGrid installs a solar-powered air conditioning system on your home at zero upfront cost. The system generates more power than your AC needs — the surplus offsets your entire GPL electricity bill.</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="num">$0</span>
+          <span class="label">Upfront<br>Cost</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">100%</span>
+          <span class="label">Bill<br>Offset</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">24/7</span>
+          <span class="label">Solar<br>Powered</span>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="#calculator" class="btn-primary">Calculate Your Savings ↓</a>
+        <a href="#how" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Typical 12,000 BTU Home</h3>
+      <p class="subtitle">Average Georgetown household</p>
+      <div class="savings-preview">
+        <div class="savings-item">
+          <div class="val">$123</div>
+          <div class="desc">Monthly value delivered</div>
+        </div>
+        <div class="savings-item">
+          <div class="val">$55</div>
+          <div class="desc">Net savings per month</div>
+        </div>
+        <div class="savings-item">
+          <div class="val">100%</div>
+          <div class="desc">GPL bill offset</div>
+        </div>
+        <div class="savings-item">
+          <div class="val">9</div>
+          <div class="desc">Solar panels installed</div>
+        </div>
+      </div>
+      <span class="tag">✦ Most popular system</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <span class="section-tag">How It Works</span>
+  <h2 class="section-title">Three steps to a cooler,<br>cheaper home</h2>
+  <p class="section-subtitle">No upfront cost. No complicated installation. No changes to your GPL connection. Just lower bills and cooler rooms.</p>
+
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="step-num">1</div>
+      <h3>We Assess Your Home</h3>
+      <p>Tell us your house size and current electricity bill. We'll determine the right system — from 9,000 BTU for a single bedroom to 24,000 BTU for a full house. Installation takes 1–2 days.</p>
+    </div>
+    <div class="how-card">
+      <div class="step-num">2</div>
+      <h3>Solar Panels Go Up</h3>
+      <p>We install high-efficiency solar panels on your roof, a lithium battery for overnight power, and a brand new air conditioning unit — all at zero cost to you. The system works completely off-grid.</p>
+    </div>
+    <div class="how-card">
+      <div class="step-num">3</div>
+      <h3>You Save Every Month</h3>
+      <p>The solar system generates more energy than your AC uses. The surplus powers your home — lights, fans, fridge — offsetting your GPL bill. You pay one fixed monthly fee that's less than what you'd save.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <span class="section-tag">Savings Calculator</span>
+  <h2 class="section-title">See what CoolGrid saves you</h2>
+  <p class="section-subtitle">Enter your home details below and we'll show you exactly how much you can save each month.</p>
+
+  <div class="calc-wrapper">
+    <div class="calc-top">
+      <h3>Your Home Energy Calculator</h3>
+      <p>All estimates based on Georgetown, Guyana solar data and current GPL rates</p>
+    </div>
+    <div class="calc-body">
+      <div class="calc-inputs">
+        <div class="input-group">
+          <label for="homeSize">Home Size</label>
+          <select id="homeSize">
+            <option value="small">Small — 1 bedroom (up to 400 ft²)</option>
+            <option value="medium" selected>Medium — 2-3 bedrooms (400–800 ft²)</option>
+            <option value="large">Large — 3-4 bedrooms (800–1,200 ft²)</option>
+            <option value="xlarge">Extra Large — 4+ bedrooms (1,200+ ft²)</option>
+          </select>
+          <div class="hint">Determines the AC system size you need</div>
+        </div>
+        <div class="input-group">
+          <label for="currentBill">Current Monthly GPL Bill ($)</label>
+          <input type="number" id="currentBill" value="75" min="30" max="300" step="5">
+          <div class="hint">Typical Guyana household: $60–$90/month</div>
+        </div>
+        <div class="input-group">
+          <label for="acHours">AC Usage (hours per day)</label>
+          <select id="acHours">
+            <option value="6">6 hours (evenings only)</option>
+            <option value="8" selected>8 hours (evenings + sleeping)</option>
+            <option value="10">10 hours (most of the day)</option>
+            <option value="12">12 hours (heavy usage)</option>
+          </select>
+          <div class="hint">How long you'd run your AC each day</div>
+        </div>
+        <div class="input-group">
+          <label for="elecRate">Electricity Rate</label>
+          <select id="elecRate">
+            <option value="0.22">$0.22/kWh (lower tier)</option>
+            <option value="0.27" selected>$0.27/kWh (standard residential)</option>
+            <option value="0.32">$0.32/kWh (higher tier)</option>
+          </select>
+          <div class="hint">GPL residential rate for your usage tier</div>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate My Savings</button>
+
+      <div class="calc-results" id="calcResults">
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="rc-label">Your AC System</div>
+            <div class="rc-value" id="rSystem">12K BTU</div>
+            <div class="rc-sub" id="rPanels">9 panels installed</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="rc-label">Total Monthly Value</div>
+            <div class="rc-value" id="rTotal">$123</div>
+            <div class="rc-sub">Free AC + bill offset</div>
+          </div>
+          <div class="result-card">
+            <div class="rc-label">Your Monthly Savings</div>
+            <div class="rc-value gold" id="rSavings">$55</div>
+            <div class="rc-sub">After CoolGrid fee</div>
+          </div>
+        </div>
+
+        <div class="results-detail">
+          <h4>Your System Breakdown</h4>
+          <div class="detail-row">
+            <span class="dl">Solar panels installed</span>
+            <span class="dv" id="dPanels">9 × 580W panels</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Battery storage</span>
+            <span class="dv" id="dBattery">16 kWh LiFePO4</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Daily solar generation</span>
+            <span class="dv" id="dSolar">20.2 kWh/day</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Daily AC consumption</span>
+            <span class="dv" id="dAC">8.2 kWh/day</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Surplus for your home</span>
+            <span class="dv" id="dSurplus">6.9 kWh/day</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">GPL bill offset</span>
+            <span class="dv" id="dOffset">100%</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Free AC cooling value</span>
+            <span class="dv" id="dACVal">$66.74/mo</span>
+          </div>
+          <div class="detail-row">
+            <span class="dl">Household bill offset value</span>
+            <span class="dv" id="dBillVal">$56.16/mo</span>
+          </div>
+          <div class="detail-row" style="border-top: 2px solid var(--teal); padding-top: 12px; margin-top: 4px;">
+            <span class="dl" style="font-weight: 700; color: var(--teal-dark);">CoolGrid monthly fee</span>
+            <span class="dv" style="color: var(--teal);" id="dFee">$68/mo</span>
+          </div>
+        </div>
+
+        <div class="results-cta">
+          <p>You save <span class="big" id="rAnnual">$660</span> per year compared to your current GPL bill + no AC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET / ABOUT -->
+<section id="about">
+  <span class="section-tag">Why Guyana</span>
+  <h2 class="section-title">Built for the Guyanese market</h2>
+  <p class="section-subtitle">Guyana's equatorial location means exceptional solar energy potential — and a huge unmet demand for affordable cooling.</p>
+
+  <div class="market-section">
+    <div class="market-stats">
+      <div class="market-stat">
+        <div class="ms-val">10–15%</div>
+        <div class="ms-label">Current AC adoption<br>vs 35–40% in Caribbean</div>
+      </div>
+      <div class="market-stat">
+        <div class="ms-val">$450</div>
+        <div class="ms-label">Average monthly<br>household income</div>
+      </div>
+      <div class="market-stat">
+        <div class="ms-val">27°C</div>
+        <div class="ms-label">Year-round average<br>temperature</div>
+      </div>
+      <div class="market-stat">
+        <div class="ms-val">5.0 hrs</div>
+        <div class="ms-label">Peak sun hours<br>per day average</div>
+      </div>
+    </div>
+    <p style="margin-top: 32px; color: var(--slate); line-height: 1.7; font-size: 0.95rem;">
+      A typical residential AC unit costs $800–$1,500 installed, including electrical work, with monthly electricity costs reaching $120. Against average household incomes of around $450, conventional air conditioning remains out of reach for most families. CoolGrid removes both barriers — zero upfront cost, and a monthly fee that actually <em>reduces</em> your total energy spend. Our solar systems are designed specifically for Georgetown's climate, using high-efficiency N-type monocrystalline panels rated for tropical heat and humidity with a 30-year performance warranty.
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <span class="section-tag">Questions</span>
+  <h2 class="section-title">Frequently asked</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>Is there really no upfront cost?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>Correct. CoolGrid covers the full cost of the solar panels, battery, inverter, and AC unit. We install everything on your home at zero cost. You simply pay a fixed monthly service fee that is guaranteed to be less than the total value the system provides to you.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>How does the bill offset work?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>Our solar panels generate significantly more electricity than your AC unit needs. The surplus energy powers your household — lights, fans, fridge, TV — through a hybrid inverter connected to your home's electrical system. This reduces or eliminates what you draw from the GPL grid, lowering your monthly bill.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>What happens at night or on cloudy days?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>The system includes a 16kWh lithium iron phosphate (LiFePO4) battery that stores surplus solar energy during the day. At night, the battery powers both your AC and household loads. Even on very cloudy days, the system generates enough to cover your AC, and the battery carries over charge from previous sunny days.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>How long does installation take?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>A typical installation takes 1–2 days. Day one covers roof mounting, panel installation, and wiring. Day two covers the inverter, battery, AC unit installation, and system commissioning. Our team handles everything — you don't need to arrange anything beyond roof access.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>What if something breaks?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>CoolGrid owns and maintains the system for the duration of your service agreement. If any component fails — panels, battery, inverter, or AC unit — we repair or replace it at no additional cost to you. The panels carry a 30-year performance warranty and the LiFePO4 batteries are rated for 6,000+ charge cycles.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>Do I need to disconnect from GPL?</h4>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>No. Your GPL connection stays exactly as it is. The CoolGrid system operates alongside your existing electrical setup. The solar system powers your AC and feeds surplus to your home, reducing what you draw from the grid. You keep GPL as a backup — but you'll see your bill drop significantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">Cool<span>Grid</span></a>
+      <p>Solar-powered air conditioning for Guyanese homes. Zero upfront cost, lower bills, cooler living.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#how">How It Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <a href="#calculator">Savings Calculator</a>
+      <a href="#">Request a Visit</a>
+      <a href="#">Refer a Friend</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 CoolGrid. Georgetown, Guyana.
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('topnav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// FAQ toggle
+function toggleFaq(el) {
+  el.closest('.faq-item').classList.toggle('open');
+}
+
+// Calculator
+function calculate() {
+  const size = document.getElementById('homeSize').value;
+  const bill = parseFloat(document.getElementById('currentBill').value) || 75;
+  const hours = parseInt(document.getElementById('acHours').value);
+  const rate = parseFloat(document.getElementById('elecRate').value);
+
+  // System configs from energy model
+  const configs = {
+    small:  { btu: 9000,  label: '9K BTU',  panels: 9,  battery: 16, acWatts: 0.735, kWp: 5.22 },
+    medium: { btu: 12000, label: '12K BTU', panels: 9,  battery: 16, acWatts: 1.030, kWp: 5.22 },
+    large:  { btu: 18000, label: '18K BTU', panels: 14, battery: 20, acWatts: 1.520, kWp: 8.12 },
+    xlarge: { btu: 24000, label: '24K BTU', panels: 19, battery: 25, acWatts: 2.100, kWp: 11.02 }
+  };
+
+  const c = configs[size];
+  const PSH = 4.5;
+  const DERATE = 0.858; // temp (0.88) × inverter (0.975)
+  const DOD = 0.90;
+  const RT_EFF = 0.92;
+  const DAYTIME_SHARE = 0.35;
+
+  // Solar generation
+  const solarDaily = c.kWp * PSH * DERATE;
+
+  // AC consumption
+  const acDaily = c.acWatts * hours;
+
+  // Household daily from bill
+  const householdMonthly = bill / rate;
+  const householdDaily = householdMonthly / 30;
+
+  // Energy flow
+  const acDuringSun = c.acWatts * Math.min(PSH, hours);
+  const daytimeHouse = householdDaily * DAYTIME_SHARE;
+  const solarForBattery = Math.max(0, solarDaily - acDuringSun - daytimeHouse);
+
+  const usableBattery = c.battery * DOD * RT_EFF;
+  const batteryCharged = Math.min(solarForBattery, usableBattery);
+
+  const nightAC = c.acWatts * Math.max(0, hours - PSH);
+  const batteryAfterAC = Math.max(0, batteryCharged - nightAC);
+
+  const nightHouse = householdDaily * (1 - DAYTIME_SHARE);
+  const nightHouseCovered = Math.min(batteryAfterAC, nightHouse);
+
+  const totalHouseOffset = daytimeHouse + nightHouseCovered;
+  const offsetPct = Math.min(100, (totalHouseOffset / householdDaily) * 100);
+
+  // Financial
+  const acValue = acDaily * 30 * rate;
+  const billOffsetValue = totalHouseOffset * 30 * rate;
+  const totalValue = acValue + billOffsetValue;
+  const fee = Math.round(totalValue * 0.55);
+  const netSavings = totalValue - fee;
+  const annualSavings = Math.round(netSavings * 12);
+
+  // Update UI
+  document.getElementById('rSystem').textContent = c.label;
+  document.getElementById('rPanels').textContent = c.panels + ' panels installed';
+  document.getElementById('rTotal').textContent = '$' + Math.round(totalValue);
+  document.getElementById('rSavings').textContent = '$' + Math.round(netSavings);
+  document.getElementById('rAnnual').textContent = '$' + annualSavings.toLocaleString();
+
+  document.getElementById('dPanels').textContent = c.panels + ' × 580W panels';
+  document.getElementById('dBattery').textContent = c.battery + ' kWh LiFePO4';
+  document.getElementById('dSolar').textContent = solarDaily.toFixed(1) + ' kWh/day';
+  document.getElementById('dAC').textContent = acDaily.toFixed(1) + ' kWh/day';
+  document.getElementById('dSurplus').textContent = totalHouseOffset.toFixed(1) + ' kWh/day';
+  document.getElementById('dOffset').textContent = Math.round(offsetPct) + '%';
+  document.getElementById('dACVal').textContent = '$' + acValue.toFixed(2) + '/mo';
+  document.getElementById('dBillVal').textContent = '$' + billOffsetValue.toFixed(2) + '/mo';
+  document.getElementById('dFee').textContent = '$' + fee + '/mo';
+
+  const results = document.getElementById('calcResults');
+  results.classList.remove('show');
+  void results.offsetWidth;
+  results.classList.add('show');
+
+  results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
